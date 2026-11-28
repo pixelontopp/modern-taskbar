@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glassmorphism card — frosted dark surface with a subtle border -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Drop shadow layer -->
+    <item android:left="4dp" android:top="4dp" android:right="4dp" android:bottom="4dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp" />
+            <solid android:color="#28000000" />
+        </shape>
+    </item>
+
+    <!-- Glass fill -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp" />
+            <solid android:color="@color/glass_surface" />
+            <stroke android:width="1dp" android:color="@color/glass_border" />
+        </shape>
+    </item>
+
+</layer-list>

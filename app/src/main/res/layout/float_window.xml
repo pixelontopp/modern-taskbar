@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Modern floating window chrome.
+  Looks like Samsung One UI / Tecno floating window:
+    • 20dp rounded corners, glassmorphism fill
+    • Slim 36dp title bar: [icon][title] ··· [─][❐][✕]
+    • Thin 6dp drag-grip strip at the top of the title bar
+    • 4 corner resize handles + a bottom edge handle
+    • Snap-left / snap-right overlays shown via FloatingWindowController
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/float_window_bg"
+    android:clipToOutline="true"
+    android:elevation="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Drag-grip hint strip -->
+        <View
+            android:id="@+id/drag_grip"
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="6dp"
+            android:background="#55FFFFFF"
+            android:clickable="false" />
+
+        <!-- Title bar -->
+        <LinearLayout
+            android:id="@+id/float_window_titlebar"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="6dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/float_window_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/float_window_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingStart="8dp"
+                android:textColor="#FFFFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <!-- Window controls: minimize · snap menu · maximize/restore · close -->
+            <ImageView
+                android:id="@+id/btn_minimize"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginEnd="2dp"
+                android:background="@drawable/window_btn_bg"
+                android:contentDescription="Minimize"
+                android:padding="6dp"
+                android:src="@drawable/ic_minimize"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <ImageView
+                android:id="@+id/btn_snap"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginEnd="2dp"
+                android:background="@drawable/window_btn_bg"
+                android:contentDescription="Snap"
+                android:padding="6dp"
+                android:src="@drawable/ic_snap_left"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <ImageView
+                android:id="@+id/btn_maximize"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginEnd="2dp"
+                android:background="@drawable/window_btn_bg"
+                android:contentDescription="Maximize"
+                android:padding="6dp"
+                android:src="@drawable/ic_maximize"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <ImageView
+                android:id="@+id/float_window_close"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="@drawable/window_close_btn_bg"
+                android:contentDescription="@string/action_close"
+                android:padding="6dp"
+                android:src="@drawable/ic_close"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </LinearLayout>
+
+        <!-- 1dp separator -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#22FFFFFF" />
+
+        <!-- Content area — freeform activity renders here via ActivityOptions -->
+        <FrameLayout
+            android:id="@+id/float_window_content"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#10FFFFFF" />
+
+    </LinearLayout>
+
+    <!-- ═══ Resize handles ═══ -->
+    <!-- SE corner (default grip) -->
+    <View
+        android:id="@+id/resize_handle_se"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="bottom|end"
+        android:background="@drawable/resize_handle"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <!-- SW corner -->
+    <View
+        android:id="@+id/resize_handle_sw"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="bottom|start"
+        android:background="@drawable/resize_handle"
+        android:rotation="90"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <!-- NE corner -->
+    <View
+        android:id="@+id/resize_handle_ne"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="top|end"
+        android:background="@drawable/resize_handle"
+        android:rotation="270"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <!-- NW corner -->
+    <View
+        android:id="@+id/resize_handle_nw"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="top|start"
+        android:background="@drawable/resize_handle"
+        android:rotation="180"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <!-- Bottom-center edge resize -->
+    <View
+        android:id="@+id/resize_handle_bottom"
+        android:layout_width="80dp"
+        android:layout_height="12dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="2dp"
+        android:background="#33FFFFFF"
+        android:clickable="true"
+        android:focusable="true" />
+
+</FrameLayout>

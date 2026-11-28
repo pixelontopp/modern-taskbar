@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Sidebar-inspired glyph: rounded bar + app dots -->
+    <group
+        android:scaleX="0.55"
+        android:scaleY="0.55"
+        android:translateX="24.3"
+        android:translateY="24.3">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M10,12h50c1.1,0 2,0.9 2,2v30c0,1.1 -0.9,2 -2,2H10c-1.1,0 -2,-0.9 -2,-2V14c0,-1.1 0.9,-2 2,-2zM12,16v26h46V16H12zM18,20h34v4H18zM18,27h34v4H18zM18,34h20v4H18z" />
+        <path
+            android:fillColor="#6750A4"
+            android:pathData="M72,20m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+        <path
+            android:fillColor="#6750A4"
+            android:pathData="M72,40m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    </group>
+</vector>

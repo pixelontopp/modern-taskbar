@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Android 12+: true Material You dynamic colors from the wallpaper.
+         DayNight handles light/dark automatically, including status bar icon
+         brightness. -->
+    <style name="Theme.ModernTaskbar" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar" />
+
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Corner resize grip — two perpendicular bars in SE corner orientation -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+
+    <!-- Long bar -->
+    <path
+        android:fillColor="#88FFFFFF"
+        android:pathData="M24,26 C24,27.1 23.1,28 22,28 L6,28 C4.9,28 4,27.1 4,26 C4,24.9 4.9,24 6,24 L22,24 C23.1,24 24,24.9 24,26 Z"
+        android:strokeWidth="0" />
+
+    <!-- Short bar -->
+    <path
+        android:fillColor="#88FFFFFF"
+        android:pathData="M28,22 C28,23.1 27.1,24 26,24 L24,24 L24,26 C24,27.1 23.1,28 22,28 L22,12 C22,10.9 22.9,10 24,10 L26,10 C27.1,10 28,10.9 28,12 Z"
+        android:strokeWidth="0" />
+
+</vector>

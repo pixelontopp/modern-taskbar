@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Modern Taskbar</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Modern Taskbar</string>
+    <string name="section_general">General</string>
+    <string name="section_sidebar">Sidebar</string>
+    <string name="section_windows">Floating Windows</string>
+    <string name="section_apps">Sidebar apps</string>
+    <string name="sidebar_enabled">Sidebar overlay</string>
+    <string name="start_on_boot">Start on boot</string>
+    <string name="sidebar_side">Sidebar side</string>
+    <string name="side_left">Left</string>
+    <string name="side_right">Right</string>
+    <string name="sidebar_width">Sidebar width</string>
+    <string name="sidebar_icon_size">Icon size</string>
+    <string name="icon_small">Small</string>
+    <string name="icon_medium">Medium</string>
+    <string name="icon_large">Large</string>
+    <string name="sidebar_color">Sidebar color</string>
+    <string name="sidebar_opacity">Transparency</string>
+    <string name="auto_hide">Auto-hide sidebar</string>
+    <string name="sidebar_apps_hint">Tap an app to open as a floating window. Drag rows to reorder.</string>
+    <string name="action_add_apps">Add or remove apps</string>
+    <string name="action_done">Done</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_collapse">Collapse</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_move_up">Move up</string>
+    <string name="action_move_down">Move down</string>
+    <string name="action_selected">Selected</string>
+    <string name="picker_title">Pick apps for the sidebar</string>
+
+    <!-- Sidebar -->
+    <string name="sidebar_title">Apps</string>
+
+    <!-- Permission -->
+    <string name="permission_title">Overlay permission required</string>
+    <string name="permission_message">Modern Taskbar draws the sidebar and floating windows over other apps. Grant “Display over other apps” to continue.</string>
+    <string name="permission_grant">Grant permission</string>
+
+    <!-- Notification -->
+    <string name="notif_channel_overlay">Sidebar overlay</string>
+    <string name="notif_overlay_title">Modern Taskbar is running</string>
+    <string name="notif_overlay_text">Tap to open settings · sidebar active</string>
+    <string name="action_stop">Stop</string>
+
+    <!-- Floating windows -->
+    <string name="action_pin">Pin to sidebar</string>
+    <string name="action_close">Close</string>
+    <string name="action_minimize">Minimize</string>
+    <string name="action_maximize">Maximize</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_snap_left">Snap left</string>
+    <string name="action_snap_right">Snap right</string>
+    <string name="float_hint">Tap bubble to open · double-tap title bar to minimize · drag edge to snap</string>
+</resources>

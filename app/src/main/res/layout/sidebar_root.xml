@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Modern sidebar — glassmorphism card, smooth slide-in from edge.
+  Supports left/right edge via gravity set in OverlayService.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/sidebar_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clickable="true"
+    android:elevation="20dp"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:paddingTop="20dp"
+    android:paddingBottom="12dp">
+
+    <!-- Header row -->
+    <LinearLayout
+        android:id="@+id/sidebar_header"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="4dp">
+
+        <!-- Coloured dot accent -->
+        <View
+            android:layout_width="4dp"
+            android:layout_height="24dp"
+            android:layout_marginEnd="10dp"
+            android:background="#FFD0BCFF"
+            android:elevation="1dp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:letterSpacing="0.05"
+            android:text="@string/sidebar_title"
+            android:textColor="#FFFFFFFF"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/sidebar_settings"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/window_btn_bg"
+            android:contentDescription="@string/action_settings"
+            android:padding="8dp"
+            android:src="@drawable/ic_settings"
+            app:tint="#FFFFFFFF" />
+
+        <ImageButton
+            android:id="@+id/sidebar_collapse"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/window_btn_bg"
+            android:contentDescription="@string/action_collapse"
+            android:padding="8dp"
+            android:src="@drawable/ic_chevron_left"
+            app:tint="#FFFFFFFF" />
+
+    </LinearLayout>
+
+    <!-- Thin divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="#22FFFFFF" />
+
+    <!-- App list -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbarStyle="insideOverlay">
+
+        <LinearLayout
+            android:id="@+id/sidebar_apps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="8dp" />
+
+    </ScrollView>
+
+    <!-- Thin divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="#22FFFFFF" />
+
+    <!-- Footer: add apps -->
+    <TextView
+        android:id="@+id/sidebar_add"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:drawableStart="@drawable/ic_add"
+        android:drawablePadding="12dp"
+        android:drawableTint="#FFD0BCFF"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="16dp"
+        android:text="@string/action_add_apps"
+        android:textColor="#FFFFFFFF"
+        android:textSize="13sp" />
+
+</LinearLayout>

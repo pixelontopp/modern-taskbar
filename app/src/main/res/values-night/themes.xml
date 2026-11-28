@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ModernTaskbar" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/md_night_primary</item>
+        <item name="colorOnPrimary">@color/md_night_on_primary</item>
+        <item name="colorPrimaryContainer">@color/md_night_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/md_night_on_primary_container</item>
+        <item name="colorSecondary">@color/md_night_primary</item>
+        <item name="colorSecondaryContainer">@color/md_night_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/md_night_on_secondary_container</item>
+        <item name="colorTertiaryContainer">@color/md_night_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/md_night_on_tertiary_container</item>
+        <item name="android:colorBackground">@color/md_night_background</item>
+        <item name="colorOnBackground">@color/md_night_on_background</item>
+        <item name="colorSurface">@color/md_night_surface</item>
+        <item name="colorOnSurface">@color/md_night_on_surface</item>
+        <item name="colorSurfaceVariant">@color/md_night_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/md_night_on_surface_variant</item>
+        <item name="colorSurfaceContainer">@color/md_night_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/md_night_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/md_night_surface_container_highest</item>
+        <item name="colorOutline">@color/md_night_outline</item>
+        <item name="colorError">@color/md_night_error</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

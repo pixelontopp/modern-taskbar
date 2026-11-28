@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Edge pull-tab — slim pill on the screen edge.
+  Width set programmatically (10–14dp), height 56dp.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/sidebar_handle_bg"
+    android:clickable="true"
+    android:elevation="24dp"
+    android:focusable="true">
+
+    <!-- Three-dot grip lines -->
+    <LinearLayout
+        android:layout_width="4dp"
+        android:layout_height="20dp"
+        android:layout_gravity="center"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="4dp"
+            android:layout_height="4dp"
+            android:layout_marginBottom="2dp"
+            android:background="#AAFFFFFF"
+            android:rotation="0" />
+
+        <View
+            android:layout_width="4dp"
+            android:layout_height="4dp"
+            android:layout_marginBottom="2dp"
+            android:background="#AAFFFFFF" />
+
+        <View
+            android:layout_width="4dp"
+            android:layout_height="4dp"
+            android:background="#AAFFFFFF" />
+
+    </LinearLayout>
+
+</FrameLayout>
