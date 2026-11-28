@@ -15,6 +15,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.MotionEvent
@@ -78,6 +79,12 @@ class OverlayService : Service() {
 
     private val handler = Handler(Looper.getMainLooper())
     private var hideRunnable: Runnable? = null
+
+    // Service context has no Material3 theme — ?attr/* attributes (like selectableItemBackground)
+    // fail to resolve and cause InflateException. Wrap with app theme before inflating any layout.
+    private val themedContext: Context by lazy {
+        ContextThemeWrapper(this, R.style.Theme_ModernTaskbar)
+    }
 
     private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         when (key) {
@@ -205,7 +212,7 @@ class OverlayService : Service() {
     private fun showHandle() {
         val size = ScreenUtils.dp(this, 80)
         val width = ScreenUtils.dp(this, 20)
-        val handle = LayoutInflater.from(this).inflate(R.layout.sidebar_handle, null, false)
+        val handle = LayoutInflater.from(themedContext).inflate(R.layout.sidebar_handle, null, false)
 
         val params = WindowManager.LayoutParams(
             width,
@@ -241,7 +248,7 @@ class OverlayService : Service() {
     // ---------------------------------------------------------------- sidebar
 
     private fun showSidebar() {
-        val sidebar = LayoutInflater.from(this).inflate(R.layout.sidebar_root, null, false)
+        val sidebar = LayoutInflater.from(themedContext).inflate(R.layout.sidebar_root, null, false)
         val widthDp = ScreenUtils.sidebarWidthDp(
             Prefs.getInt(this, Prefs.SIDEBAR_WIDTH, 280)
         )
@@ -334,7 +341,7 @@ class OverlayService : Service() {
     }
 
     private fun buildAppIcon(entry: AppEntry, iconSize: Int, container: LinearLayout): View {
-        val item = LayoutInflater.from(this).inflate(R.layout.sidebar_app_item, container, false)
+        val item = LayoutInflater.from(themedContext).inflate(R.layout.sidebar_app_item, container, false)
 
         item.layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
