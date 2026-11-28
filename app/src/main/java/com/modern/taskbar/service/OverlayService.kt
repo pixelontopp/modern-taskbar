@@ -105,7 +105,8 @@ class OverlayService : Service() {
     override fun onCreate() {
         super.onCreate()
         windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
-        floating = FloatingWindowController(this, windowManager)
+        // Pass themedContext so FloatingWindowController inflates with Material3 theme
+        floating = FloatingWindowController(themedContext, windowManager)
         Prefs.prefs(this).registerOnSharedPreferenceChangeListener(listener)
     }
 
