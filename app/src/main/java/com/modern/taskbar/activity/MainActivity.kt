@@ -51,6 +51,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var appsContainer: LinearLayout
     private lateinit var sidebarSwitch: SwitchMaterial
+    private var suppressSwitchListener = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,12 +60,15 @@ class MainActivity : AppCompatActivity() {
         sidebarSwitch = findViewById(R.id.sidebar_switch)
         appsContainer = findViewById(R.id.pinned_apps_container)
 
+        // Set initial value BEFORE attaching the listener so it doesn't fire OverlayService
+        suppressSwitchListener = true
+        sidebarSwitch.isChecked = CapabilityUtils.canDrawOverlays(this) &&
+            !Prefs.getBoolean(this, Prefs.SIDEBAR_COLLAPSED, true)
+        suppressSwitchListener = false
+
         bindGeneralSettings()
         bindSidebarSettings()
         bindAppList()
-
-        sidebarSwitch.isChecked = CapabilityUtils.canDrawOverlays(this) &&
-            !Prefs.getBoolean(this, Prefs.SIDEBAR_COLLAPSED, true)
 
         if (intent?.getBooleanExtra(EXTRA_OPEN_PICKER, false) == true) {
             openAppPicker()
@@ -73,6 +77,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        suppressSwitchListener = true
+        sidebarSwitch.isChecked = CapabilityUtils.canDrawOverlays(this) &&
+            !Prefs.getBoolean(this, Prefs.SIDEBAR_COLLAPSED, true)
+        suppressSwitchListener = false
         refreshPinnedList()
     }
 
@@ -81,11 +89,15 @@ class MainActivity : AppCompatActivity() {
     private fun bindGeneralSettings() {
         // Sidebar enable/disable switch
         findViewById<SwitchMaterial>(R.id.sidebar_switch).setOnCheckedChangeListener { _, checked ->
+            if (suppressSwitchListener) return@setOnCheckedChangeListener
             if (checked) {
                 if (CapabilityUtils.canDrawOverlays(this)) {
                     Prefs.putBoolean(this, Prefs.SIDEBAR_COLLAPSED, false)
                     OverlayService.start(this)
                 } else {
+                    suppressSwitchListener = true
+                    sidebarSwitch.isChecked = false
+                    suppressSwitchListener = false
                     startActivity(Intent(this, PermissionActivity::class.java))
                 }
             } else {
