@@ -127,7 +127,6 @@ class FloatingWindowController(
     }
 
     private fun bindBubble(bubble: View, app: FloatingApp) {
-        val params get() = bubble.layoutParams as WindowManager.LayoutParams
         var downRawX = 0; var downRawY = 0
         var origBx = 0; var origBy = 0
         var dragged = false
@@ -136,6 +135,7 @@ class FloatingWindowController(
         bubble.setOnLongClickListener { showBubbleMenu(app); true }
 
         bubble.setOnTouchListener { _, event ->
+            val params = bubble.layoutParams as WindowManager.LayoutParams
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     downRawX = event.rawX.toInt(); downRawY = event.rawY.toInt()
