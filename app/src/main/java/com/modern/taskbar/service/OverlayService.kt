@@ -66,6 +66,12 @@ class OverlayService : Service() {
     private lateinit var windowManager: WindowManager
     private lateinit var floating: FloatingWindowController
 
+    // Service context has no Material3 theme — ?attr/* attributes fail to resolve.
+    // Wrap with app theme before inflating any layout.
+    private val themedContext: android.content.Context by lazy {
+        ContextThemeWrapper(this, R.style.Theme_ModernTaskbar)
+    }
+
     // Overlay views
     private var handleView: View? = null
     private var sidebarView: View? = null
@@ -79,12 +85,6 @@ class OverlayService : Service() {
 
     private val handler = Handler(Looper.getMainLooper())
     private var hideRunnable: Runnable? = null
-
-    // Service context has no Material3 theme — ?attr/* attributes (like selectableItemBackground)
-    // fail to resolve and cause InflateException. Wrap with app theme before inflating any layout.
-    private val themedContext: Context by lazy {
-        ContextThemeWrapper(this, R.style.Theme_ModernTaskbar)
-    }
 
     private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         when (key) {
@@ -105,7 +105,6 @@ class OverlayService : Service() {
     override fun onCreate() {
         super.onCreate()
         windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
-        // Pass themedContext so FloatingWindowController inflates with Material3 theme
         floating = FloatingWindowController(themedContext, windowManager)
         Prefs.prefs(this).registerOnSharedPreferenceChangeListener(listener)
     }
