@@ -112,16 +112,25 @@ class OverlayService : Service() {
             }
             ACTION_TOGGLE_SIDEBAR -> toggleSidebar()
             else -> {
-                startForegroundCompat()
+                try {
+                    startForegroundCompat()
+                } catch (e: Exception) {
+                    // Notification permission not granted — still try to run
+                    android.util.Log.w("OverlayService", "startForeground failed: ${e.message}")
+                }
                 if (!CapabilityUtils.canDrawOverlays(this)) {
-                    // Ask for overlay permission through the activity
                     val permIntent = Intent(this, PermissionActivity::class.java)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     startActivity(permIntent)
                     stopSelf()
                     return START_NOT_STICKY
                 }
-                showOverlay()
+                try {
+                    showOverlay()
+                } catch (e: Exception) {
+                    android.util.Log.e("OverlayService", "showOverlay crash: ${e.message}", e)
+                    stopSelf()
+                }
             }
         }
         return START_STICKY
